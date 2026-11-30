@@ -1,45 +1,47 @@
-package org.example.repository;
+package com.aasd24.repository;
 
-import org.example.model.Expense;
-import org.example.model.ExpenseCategory;
-import org.junit.jupiter.api.AfterEach;
+import com.aasd24.model.Expense;
+import com.aasd24.model.ExpenseCategory;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-import java.io.File;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonExpenseRepositoryTest {
 
-    private final File file = new File("test.json");
+    @TempDir
+    Path tempDir;
 
-    @AfterEach
-    void afterEach() throws IOException {
-        Files.deleteIfExists(file.toPath());
+    private String fileName = "test.json";
+
+    private JsonExpenseRepository repository;
+
+    @BeforeEach
+    void setup() {
+        Path file = tempDir.resolve(fileName);
+
+        this.repository = new JsonExpenseRepository(file);
     }
 
     @Test
     void save_createsFileUponSaving() {
-        ExpenseRepository repository = new JsonExpenseRepository("test.json");
+        ArrayList<Expense> expenses = new ArrayList<>();
+        ExpenseData data = new ExpenseData(0, expenses);
+        this.repository.save(data);
 
-        ArrayList<Expense> expenses = new ArrayList<Expense>();
-        ExpenseData data = new ExpenseData(expenses.size() + 1, expenses);
-        repository.save(data);
-
-        assertTrue(file.exists());
+        assertTrue(Files.exists(tempDir.resolve(fileName)));
     }
 
     @Test
-    void load_handlesEmptyFile() throws IOException {
-        ExpenseRepository repository = new JsonExpenseRepository("test.json");
+    void load_handlesEmptyFile(){
+        ExpenseData data = this.repository.load();
 
-        file.createNewFile();
-
-        ExpenseData data = repository.load();
         assertAll(
                 () -> assertEquals(1, data.nextId()),
                 () -> assertEquals(0, data.expenses().size())
@@ -48,15 +50,15 @@ public class JsonExpenseRepositoryTest {
 
     @Test
     void load_handlesLoadingWithData() {
-        ExpenseRepository repository = new JsonExpenseRepository("test.json");
-
         ArrayList<Expense> expenses = new ArrayList<Expense>();
         expenses.add(new Expense(1, "expense 1", BigDecimal.ONE, ExpenseCategory.OTHER));
         ExpenseData data = new ExpenseData(expenses.size() + 1, expenses);
-        repository.save(data);
+
+        this.repository.save(data);
 
         ExpenseData loadedData = repository.load();
         Expense expense = loadedData.expenses().getFirst();
+
         assertAll(
                 () -> assertEquals(2, loadedData.nextId()),
                 () -> assertEquals(1, expense.getId()),

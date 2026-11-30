@@ -30,6 +30,7 @@ build/
 !**/src/test/**/build/
 
 expenses.json
+dependency-reduced-pom.xml
 
 ### VS Code ###
 .vscode/

@@ -1,6 +1,6 @@
-package org.example.repository;
+package com.aasd24.repository;
 
-import org.example.model.Expense;
+import com.aasd24.model.Expense;
 
 import java.util.ArrayList;
 

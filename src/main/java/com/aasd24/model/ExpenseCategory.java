@@ -1,4 +1,4 @@
-package org.example.model;
+package com.aasd24.model;
 
 public enum ExpenseCategory {
     FOOD,

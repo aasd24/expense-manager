@@ -1,4 +1,4 @@
-package org.example.repository;
+package com.aasd24.repository;
 
 public interface ExpenseRepository {
     void save(ExpenseData data);

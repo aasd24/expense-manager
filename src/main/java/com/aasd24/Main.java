@@ -1,9 +1,9 @@
-package org.example;
+package com.aasd24;
 
-import org.example.manager.AppManager;
-import org.example.manager.ExpenseManager;
-import org.example.repository.ExpenseRepository;
-import org.example.repository.JsonExpenseRepository;
+import com.aasd24.manager.AppManager;
+import com.aasd24.manager.ExpenseManager;
+import com.aasd24.repository.ExpenseRepository;
+import com.aasd24.repository.JsonExpenseRepository;
 import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.databind.exc.InvalidFormatException;
 
@@ -26,9 +26,5 @@ public class Main {
         AppManager app = new AppManager(expenseManager);
 
         app.run();
-        
-        // 26.11.2026
-        // implement expensemanager <-> expenserepository <-> expensedata connection DONE
-        // learn and write jUnit 5 tests
     }
 }

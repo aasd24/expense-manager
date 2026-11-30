@@ -1,8 +1,8 @@
-package org.example.manager;
-import org.example.repository.ExpenseData;
-import org.example.model.Expense;
-import org.example.model.ExpenseCategory;
-import org.example.repository.ExpenseRepository;
+package com.aasd24.manager;
+import com.aasd24.repository.ExpenseData;
+import com.aasd24.model.Expense;
+import com.aasd24.model.ExpenseCategory;
+import com.aasd24.repository.ExpenseRepository;
 import tools.jackson.core.JacksonException;
 
 import java.math.BigDecimal;

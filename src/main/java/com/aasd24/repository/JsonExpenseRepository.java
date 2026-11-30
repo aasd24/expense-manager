@@ -1,39 +1,42 @@
-package org.example.repository;
+package com.aasd24.repository;
 
-import org.example.model.Expense;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.InvalidFormatException;
 
-import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class JsonExpenseRepository implements ExpenseRepository {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    private final String fileName;
+    private final Path filePath;
 
     public JsonExpenseRepository() {
-        this("expenses.json");
+        this(Path.of("expenses.json"));
     }
 
-    public JsonExpenseRepository(String name) {
-        this.fileName = name;
+    public JsonExpenseRepository(Path path) {
+        this.filePath = path;
     }
 
     public void save(ExpenseData data) throws JacksonException {
         objectMapper.writerWithDefaultPrettyPrinter()
-                .writeValue(Path.of(this.fileName), data);
+                .writeValue(this.filePath, data);
     }
 
     public ExpenseData load() throws InvalidFormatException, JacksonIOException {
-        JsonNode node = objectMapper.readTree(Path.of(this.fileName));
+        if (!Files.exists(this.filePath)) {
+            return new ExpenseData(1, new ArrayList<>());
+        }
+
+        JsonNode node = objectMapper.readTree(this.filePath);
 
         if (node.isEmpty()) {
-            return new ExpenseData(1, new ArrayList<Expense>());
+            return new ExpenseData(1, new ArrayList<>());
         }
 
         return objectMapper.treeToValue(node, ExpenseData.class);

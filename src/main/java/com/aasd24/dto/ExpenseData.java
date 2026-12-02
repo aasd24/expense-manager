@@ -1,4 +1,4 @@
-package com.aasd24.repository;
+package com.aasd24.dto;
 
 import com.aasd24.model.Expense;
 

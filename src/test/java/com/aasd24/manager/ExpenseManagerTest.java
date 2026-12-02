@@ -67,7 +67,7 @@ public class ExpenseManagerTest {
     @DisplayName("getExpenseByCategory correctly filters expenses by category")
     void getExpenseByCategory_correctlyFiltersExpenses() {
         this.manager.addExpense(BigDecimal.valueOf(10), "description 1", ExpenseCategory.OTHER);
-        this.manager.addExpense(BigDecimal.TWO, "description 2", ExpenseCategory.FOOD);
+        this.manager.addExpense(BigDecimal.valueOf(2), "description 2", ExpenseCategory.FOOD);
 
         assertEquals(1, this.manager.getExpensesByCategory(ExpenseCategory.FOOD).size());
         assertEquals(1, this.manager.getExpensesByCategory(ExpenseCategory.OTHER).size());

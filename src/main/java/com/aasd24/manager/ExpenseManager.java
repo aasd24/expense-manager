@@ -1,15 +1,18 @@
 package com.aasd24.manager;
-import com.aasd24.repository.ExpenseData;
+import com.aasd24.dto.ExpenseData;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
 import com.aasd24.repository.ExpenseRepository;
+import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 
+@Component
 public class ExpenseManager {
     private int nextId;
     private final ArrayList<Expense> expenses;
@@ -43,14 +46,19 @@ public class ExpenseManager {
     }
 
     private List<Expense> getExpensesByPredicate(Predicate<Expense> predicate) {
-        return List.copyOf(expenses.stream()
+        return expenses.stream()
                 .filter(predicate)
-                .toList()
-        );
+                .toList();
     }
 
     public List<Expense> getExpensesByCategory(ExpenseCategory category) {
         return this.getExpensesByPredicate((expense) -> expense.getCategory() == category);
+    }
+
+    public Optional<Expense> getExpenseById(int id) {
+        return expenses.stream()
+                .filter((expense) -> expense.getId() == id)
+                .findFirst();
     }
 
     public boolean removeExpense(int id) {

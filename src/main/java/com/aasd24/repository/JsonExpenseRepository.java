@@ -1,5 +1,7 @@
 package com.aasd24.repository;
 
+import com.aasd24.dto.ExpenseData;
+import org.springframework.stereotype.Repository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.databind.JsonNode;
@@ -10,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
+@Repository
 public class JsonExpenseRepository implements ExpenseRepository {
     private final ObjectMapper objectMapper = new ObjectMapper();
 

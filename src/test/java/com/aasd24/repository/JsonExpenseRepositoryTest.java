@@ -1,5 +1,6 @@
 package com.aasd24.repository;
 
+import com.aasd24.dto.ExpenseData;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
 import org.junit.jupiter.api.BeforeEach;
@@ -57,7 +58,7 @@ public class JsonExpenseRepositoryTest {
         this.repository.save(data);
 
         ExpenseData loadedData = repository.load();
-        Expense expense = loadedData.expenses().getFirst();
+        Expense expense = loadedData.expenses().get(0);
 
         assertAll(
                 () -> assertEquals(2, loadedData.nextId()),

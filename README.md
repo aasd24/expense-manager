@@ -39,10 +39,28 @@ Maven is not required globally, the project includes Maven Wrapper.
 .\mvnw.cmd clean verify
 ```
 
-### Run
+#### Run
 ```bash
 java -jar ./target/expense-tracker.jar
 ```
+
+## Usage
+
+### Terminal
+
+Use available commands (``l``ist, ``a``dd, ``r``emove, ``e``xit) to manage expenses through the command line interface.
+
+### API (Experimental)
+
+Manage expenses through the REST API.
+
+**GET** ``/api/v1/expenses``
+
+Retrieve details of all the available expenses.
+
+**GET** ``/api/v1/expenses/{id}``
+
+Retrieve details of an expense with a specific id. 
 
 ## Planned future improvements
 

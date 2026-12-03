@@ -1,34 +1,57 @@
 package com.aasd24.controller;
 
-import com.aasd24.manager.ExpenseManager;
-import com.aasd24.model.Expense;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.aasd24.dto.ExpenseCreateRequest;
 
+import com.aasd24.model.Expense;
+import com.aasd24.model.ExpenseCategory;
+import com.aasd24.service.ExpenseService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/expenses")
 public class ExpenseController {
 
-    private final ExpenseManager manager;
+    private final ExpenseService service;
 
-    public ExpenseController(ExpenseManager manager) {
-        this.manager = manager;
+    public ExpenseController(ExpenseService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity<List<Expense>> getExpenses() {
-        return ResponseEntity.ok(this.manager.getExpenses());
+    public ResponseEntity<List<Expense>> getExpenses(@RequestParam(required = false) ExpenseCategory category) {
+        if (category == null) {
+            return ResponseEntity.ok(this.service.getExpenses());
+        } else {
+            return ResponseEntity.ok(this.service.getExpensesByCategory(category));
+        }
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Expense> getExpenseById(@PathVariable int id) {
-        return this.manager.getExpenseById(id)
+        return this.service.getExpenseById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<Expense> createExpense(
+            @Valid
+            @RequestBody
+            ExpenseCreateRequest request
+    ) {
+        Expense expense = this.service.createExpense(
+                request.description(),
+                request.amount(),
+                request.category()
+        );
+
+        URI location = URI.create("/api/v1/expenses/" + expense.getId());
+
+        return ResponseEntity.created(location).build();
     }
 }

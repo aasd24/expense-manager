@@ -1,6 +1,8 @@
 package com.aasd24.manager;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
+import com.aasd24.service.ExpenseService;
+import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 
 import java.math.BigDecimal;
@@ -13,11 +15,13 @@ public class AppManager {
     char lastCommand = 'l';
 
     ExpenseManager manager;
+    ExpenseService service;
     Scanner scanner = new Scanner(System.in);
     DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
-    public AppManager(ExpenseManager expenseManager) {
+    public AppManager(ExpenseManager expenseManager, ExpenseService service) {
         this.manager = expenseManager;
+        this.service = service;
     }
 
     public void run() {
@@ -62,9 +66,9 @@ public class AppManager {
         int index = Integer.parseInt(this.scanner.next());
 
         if (index == 0) {
-            expenses = this.manager.getExpenses();
+            expenses = this.service.getExpenses();
         } else {
-            expenses = this.manager.getExpensesByCategory(ExpenseCategory.values()[index - 1]);
+            expenses = this.service.getExpensesByCategory(ExpenseCategory.values()[index - 1]);
         }
 
         System.out.println("\n=== EXPENSES === \n");
@@ -113,18 +117,13 @@ public class AppManager {
 
             ExpenseCategory category = ExpenseCategory.values()[categoryId];
 
-            boolean isSuccess = this.manager.addExpense(cost, description, category);
-
-            if (!isSuccess) {
-                System.out.println("Invalid input. Could not add new expense.");
-                return;
-            }
-
-            boolean saveSuccess = this.saveData();
-            if (saveSuccess) {
+            try {
+                this.service.createExpense(description, cost, category);
                 System.out.println("Successfully added new expense '" + description + "' with cost " + cost + " PLN");
+                this.saveData();
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid input. Could not add new expense.");
             }
-
         } catch (NumberFormatException e) {
             System.out.println("Invalid input. Could not add new expense.");
         } catch (Exception e) {
@@ -134,7 +133,7 @@ public class AppManager {
     }
 
     void removeExpense() {
-        List<Expense> expenses = this.manager.getExpenses();
+        List<Expense> expenses = this.service.getExpenses();
 
         if (expenses.isEmpty()) {
             System.out.println("You have no expenses registered. Add them using the 'a' command.");

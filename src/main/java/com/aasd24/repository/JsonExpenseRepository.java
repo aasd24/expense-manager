@@ -27,6 +27,7 @@ public class JsonExpenseRepository implements ExpenseRepository {
     }
 
     public void save(ExpenseData data) throws JacksonException {
+        System.out.println("Saving");
         objectMapper.writerWithDefaultPrettyPrinter()
                 .writeValue(this.filePath, data);
     }

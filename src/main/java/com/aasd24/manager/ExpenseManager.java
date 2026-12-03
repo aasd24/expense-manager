@@ -1,4 +1,6 @@
 package com.aasd24.manager;
+
+import com.aasd24.dto.ExpenseCreateRequest;
 import com.aasd24.dto.ExpenseData;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
@@ -31,6 +33,7 @@ public class ExpenseManager {
         this.repository.save(new ExpenseData(this.nextId, this.expenses));
     }
 
+    @Deprecated
     public boolean addExpense(BigDecimal amount, String description, ExpenseCategory category) {
         if (amount.compareTo(new BigDecimal(0)) <= 0) {
             return false;
@@ -41,20 +44,30 @@ public class ExpenseManager {
         return true;
     }
 
+    public Expense addExpense(String description, BigDecimal amount, ExpenseCategory category) {
+        Expense expense = new Expense(this.nextId++, description, amount, category);
+        expenses.add(expense);
+
+        return expense;
+    }
+
     public List<Expense> getExpenses() {
         return List.copyOf(expenses);
     }
 
-    private List<Expense> getExpensesByPredicate(Predicate<Expense> predicate) {
+    @Deprecated
+    public List<Expense> getExpensesByPredicate(Predicate<Expense> predicate) {
         return expenses.stream()
                 .filter(predicate)
                 .toList();
     }
 
+    @Deprecated
     public List<Expense> getExpensesByCategory(ExpenseCategory category) {
         return this.getExpensesByPredicate((expense) -> expense.getCategory() == category);
     }
 
+    @Deprecated
     public Optional<Expense> getExpenseById(int id) {
         return expenses.stream()
                 .filter((expense) -> expense.getId() == id)

@@ -54,13 +54,37 @@ Use available commands (``l``ist, ``a``dd, ``r``emove, ``e``xit) to manage expen
 
 Manage expenses through the REST API.
 
-**GET** ``/api/v1/expenses``
+``GET /api/v1/expenses``
 
 Retrieve details of all the available expenses.
 
-**GET** ``/api/v1/expenses/{id}``
+*Request supports an optional query parameter ``category`` to filter by a category.*
+
+``GET /api/v1/expenses/{id}``
 
 Retrieve details of an expense with a specific id. 
+
+``POST /api/v1/expenses``
+
+Creates a new expense, and returns its resource location in the ``Location`` header.
+
+| Field  | Type       | Required | Description             |
+|--------|------------|----------|-------------------------|
+| amount | BigDecimal | Yes      | Expense cost (must be positive)|
+| description        | String           | Yes         | Expense description                   |
+| category | ExpenseCategory | Yes| Expense category|
+
+Example:
+
+```json
+{
+  "amount": 25.50,
+  "description": "English From Scratch - Learning Guide Book",
+  "category": "EDUCATION"
+}
+```
+
+Response: ``201 Created``
 
 ## Planned future improvements
 

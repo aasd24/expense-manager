@@ -3,9 +3,10 @@ package com.aasd24.dto;
 import com.aasd24.model.Expense;
 
 import java.util.ArrayList;
+import java.util.List;
 
-public record ExpenseData(int nextId, ArrayList<Expense> expenses) {
+public record ExpenseData(int nextId, List<Expense> expenses) {
     public ExpenseData() {
-        this(1, new ArrayList<Expense>());
+        this(1, new ArrayList<>());
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/expenses")
@@ -23,7 +24,9 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Expense>> getExpenses(@RequestParam(required = false) ExpenseCategory category) {
+    public ResponseEntity<List<Expense>> getExpenses(
+            @RequestParam(required = false) ExpenseCategory category
+    ) {
         if (category == null) {
             return ResponseEntity.ok(this.service.getExpenses());
         } else {
@@ -54,4 +57,15 @@ public class ExpenseController {
 
         return ResponseEntity.created(location).build();
     }
-}
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteExpense(@PathVariable int id) {
+        Optional<Expense> result = this.service.deleteExpense(id);
+
+        if (result.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        } else {
+            return ResponseEntity.noContent().build();
+        }
+    }
+ }

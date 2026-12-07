@@ -1,6 +1,6 @@
 # expense-tracker
 
-A command line expense tracking application written in Java.
+An expense tracking application built with Java and Spring Boot, exposing a RESTful API for managing expenses.
 
 This application allows users to track their personal expenses, organize them into categories, and persist their data locally using JSON files.
 
@@ -9,12 +9,13 @@ This application allows users to track their personal expenses, organize them in
 - Add and remove expenses
 - Categorize expenses
 - List recorded expenses
-- Track expense amounts
+- Interact with the application through a RESTful API
 - Persistent JSON storage
 
 ## Technologies
 
 - Java 21
+- Spring Boot
 - Maven
 - Jackson (JSON Serialization / Deserialization)
 - JUnit 5 (Unit Testing)
@@ -46,27 +47,23 @@ java -jar ./target/expense-tracker.jar
 
 ## Usage
 
-### Terminal
-
-Use available commands (``l``ist, ``a``dd, ``r``emove, ``e``xit) to manage expenses through the command line interface.
-
-### API (Experimental)
+### API
 
 Manage expenses through the REST API.
 
-``GET /api/v1/expenses``
+#### GET ``/api/v1/expenses``
 
 Retrieve details of all the available expenses.
 
 *Request supports an optional query parameter ``category`` to filter by a category.*
 
-``GET /api/v1/expenses/{id}``
+#### GET ``/api/v1/expenses/{id}``
 
-Retrieve details of an expense with a specific id. 
+Retrieve details of an expense with a specific ID. 
 
-``POST /api/v1/expenses``
+#### POST ``/api/v1/expenses``
 
-Creates a new expense, and returns its resource location in the ``Location`` header.
+Create a new expense and return its resource location in the ``Location`` header.
 
 | Field  | Type       | Required | Description             |
 |--------|------------|----------|-------------------------|
@@ -74,7 +71,7 @@ Creates a new expense, and returns its resource location in the ``Location`` hea
 | description        | String           | Yes         | Expense description                   |
 | category | ExpenseCategory | Yes| Expense category|
 
-Example:
+#### Example:
 
 ```json
 {
@@ -84,12 +81,22 @@ Example:
 }
 ```
 
-Response: ``201 Created``
+Returns ``201 Created`` when provided parameters are correct and the expense is successfully created, otherwise returns ``400 Bad Request``
+
+#### DELETE ``/api/v1/expenses/{id}``
+
+Delete an expense by its ID.
+
+Returns ``204 No Content`` if the expense exists and is successfully removed, otherwise returns ``404 Not Found``.
+
+### Terminal (Deprecated)
+
+Use available commands (``l``ist, ``a``dd, ``r``emove, ``e``xit) to manage expenses through the command line interface.
 
 ## Planned future improvements
 
 - Migrate from JSON storage to a relational database
-- Introduce a Spring Boot REST API
+- Expand the REST API to support more features
 - Implement more comprehensive tests
   
 ### Made with ♥️ by aasd24

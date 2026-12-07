@@ -1,23 +1,25 @@
 package com.aasd24.manager;
 
-import com.aasd24.dto.ExpenseCreateRequest;
 import com.aasd24.dto.ExpenseData;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
 import com.aasd24.repository.ExpenseRepository;
+import lombok.Getter;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 @Component
 public class ExpenseManager {
+
+    @Getter
     private int nextId;
-    private final ArrayList<Expense> expenses;
+
+    private final List<Expense> expenses;
 
     private final ExpenseRepository repository;
 
@@ -29,6 +31,7 @@ public class ExpenseManager {
         this.nextId = data.nextId();
     }
 
+    @Deprecated
     public void save() throws JacksonException {
         this.repository.save(new ExpenseData(this.nextId, this.expenses));
     }
@@ -78,9 +81,5 @@ public class ExpenseManager {
         return expenses.removeIf(expense ->
                 expense.getId() == id
         );
-    }
-
-    public int getNextId() {
-        return this.nextId;
     }
 }

@@ -1,9 +1,10 @@
 package com.aasd24.service;
 
-import com.aasd24.dto.ExpenseCreateRequest;
+import com.aasd24.dto.ExpenseData;
 import com.aasd24.manager.ExpenseManager;
 import com.aasd24.model.Expense;
 import com.aasd24.model.ExpenseCategory;
+import com.aasd24.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -12,25 +13,34 @@ import java.util.Optional;
 
 @Service
 public class ExpenseService {
-    private final ExpenseManager expenseManager;
+    private final ExpenseManager manager;
+    private final ExpenseRepository repository;
 
-    public ExpenseService(ExpenseManager expenseManager) {
-        this.expenseManager = expenseManager;
+    public ExpenseService(ExpenseManager expenseManager, ExpenseRepository expenseRepository) {
+        this.repository = expenseRepository;
+        this.manager = expenseManager;
+    }
+
+    private void save() {
+        this.repository.save(new ExpenseData(
+                this.manager.getNextId(),
+                this.manager.getExpenses()
+        ));
     }
 
     public List<Expense> getExpenses() {
-        return this.expenseManager.getExpenses();
+        return this.manager.getExpenses();
     }
 
     public List<Expense> getExpensesByCategory(ExpenseCategory category) {
-        return this.expenseManager.getExpenses()
+        return this.manager.getExpenses()
                 .stream()
                 .filter(expense -> expense.getCategory() == category)
                 .toList();
     }
 
     public Optional<Expense> getExpenseById(int id) {
-        return this.expenseManager.getExpenses()
+        return this.manager.getExpenses()
                 .stream()
                 .filter(expense -> expense.getId() == id)
                 .findFirst();
@@ -45,8 +55,20 @@ public class ExpenseService {
             throw new IllegalArgumentException("Expense amount must be positive");
         }
 
-        Expense expense = this.expenseManager.addExpense(description, amount, category);
-        this.expenseManager.save();
+        Expense expense = this.manager.addExpense(description, amount, category);
+        this.save();
+        return expense;
+    }
+
+    public Optional<Expense> deleteExpense(int id) {
+        Optional<Expense> expense = this.getExpenseById(id);
+
+        if (expense.isEmpty()) {
+            return Optional.empty();
+        }
+
+        this.manager.removeExpense(id);
+        this.save();
         return expense;
     }
 }
